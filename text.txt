@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infor Talent Transformation Playbook</title>
+  <meta name="description" content="Infor Talent Transformation Playbook - Executive strategy and talent intelligence portal." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --infor-red: #C8102E;
+      --navy: #0F172A;
+      --slate: #475569;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --soft-red: #FEE2E2;
+      --soft-navy: #E2E8F0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .section {
+      scroll-margin-top: 92px;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-hover {
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      border-color: #CBD5E1;
+    }
+
+    .nav-link {
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .nav-link:hover {
+      background: #F1F5F9;
+      color: var(--navy);
+    }
+
+    .pill-active {
+      background: var(--infor-red);
+      color: white;
+      border-color: var(--infor-red);
+    }
+
+    .pill-inactive {
+      background: white;
+      color: var(--navy);
+      border-color: #CBD5E1;
+    }
+
+    .focus-ring:focus-visible {
+      outline: 3px solid rgba(200, 16, 46, 0.25);
+      outline-offset: 2px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    @media print {
+      nav, .no-print {
+        display: none !important;
+      }
+      body {
+        background: white;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow">
+    Skip to content
+  </a>
+
+  <nav class="sticky top-0 z-50 glass border-b border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-4 gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#C8102E] text-white flex items-center justify-center font-bold">I</div>
+          <div>
+            <div class="text-xs uppercase tracking-[0.25em] text-[#C8102E] font-bold">Infor</div>
+            <div class="text-lg font-bold text-slate-950">Talent Transformation Playbook</div>
+          </div>
+        </div>
+
+        <div class="hidden xl:flex items-center gap-2 text-sm font-medium">
+          <a href="#landing" class="nav-link px-3 py-2 rounded-full">Landing</a>
+          <a href="#why" class="nav-link px-3 py-2 rounded-full">Why Change</a>
+          <a href="#equation" class="nav-link px-3 py-2 rounded-full">Talent Equation</a>
+          <a href="#dashboard" class="nav-link px-3 py-2 rounded-full">Dashboard</a>
+          <a href="#pbm" class="nav-link px-3 py-2 rounded-full">PBM</a>
+          <a href="#departments" class="nav-link px-3 py-2 rounded-full">Departments</a>
+          <a href="#simulator" class="nav-link px-3 py-2 rounded-full">Simulator</a>
+          <a href="#decision" class="nav-link px-3 py-2 rounded-full">Decision</a>
+          <a href="#research" class="nav-link px-3 py-2 rounded-full">Research</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 space-y-16">
+    <section id="landing" class="section">
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-8 card p-8 lg:p-12 card-hover">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 text-[#C8102E] text-sm font-semibold">
+            Executive Strategy & Talent Intelligence
+          </div>
+          <h1 class="mt-6 text-4xl lg:text-6xl font-extrabold tracking-tight text-slate-950">
+            Building Infor’s Next Generation Workforce Advantage
+          </h1>
+          <p class="mt-5 text-xl text-slate-600 max-w-3xl">
+            Moving from experience-based hiring toward capability, principles and learning agility.
+          </p>
+          <p class="mt-5 text-lg text-slate-700 max-w-3xl leading-8">
+            The organisations that win the next decade will not simply hire people who know today’s technology.
+            They will hire people who learn tomorrow’s technology faster.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-4 mt-8">
+            <div class="card p-5 bg-slate-50">
+              <div class="text-sm text-slate-500">Strategic thesis</div>
+              <div class="mt-2 text-lg font-semibold">Future value comes from learning velocity, trust, and adaptability.</div>
+            </div>
+            <div class="card p-5 bg-slate-50">
+              <div class="text-sm text-slate-500">Executive lens</div>
+              <div class="mt-2 text-lg font-semibold">Shift hiring from static experience to dynamic potential.</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 card p-8 bg-slate-950 text-white card-hover">
+          <div class="text-xs uppercase tracking-[0.25em] text-slate-300 font-bold">Executive summary</div>
+          <div class="mt-5 space-y-5">
+            <div>
+              <div class="text-[#FCA5A5] font-semibold">Why Change?</div>
+              <p class="mt-1 text-sm leading-6 text-slate-200">Technology cycles are accelerating. Static skills lose value faster.</p>
+            </div>
+            <div>
+              <div class="text-[#FCA5A5] font-semibold">The Opportunity</div>
+              <p class="mt-1 text-sm leading-6 text-slate-200">Identify individuals with higher adaptability, curiosity and ownership.</p>
+            </div>
+            <div>
+              <div class="text-[#FCA5A5] font-semibold">Business Impact</div>
+              <p class="mt-1 text-sm leading-6 text-slate-200">Improve innovation, retention, mobility and customer outcomes.</p>
+            </div>
+            <div>
+              <div class="text-[#FCA5A5] font-semibold">Future State</div>
+              <p class="mt-1 text-sm leading-6 text-slate-200">Skills + Principles + Learning Agility.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4 mt-6">
+        <article class="card p-6 card-hover">
+          <div class="text-sm text-slate-500 font-medium">Why Change?</div>
+          <div class="mt-2 font-semibold text-lg text-slate-950">Technology cycles are accelerating. Static skills lose value faster.</div>
+        </article>
+        <article class="card p-6 card-hover">
+          <div class="text-sm text-slate-500 font-medium">The Opportunity</div>
+          <div class="mt-2 font-semibold text-lg text-slate-950">Identify individuals with higher adaptability, curiosity and ownership.</div>
+        </article>
+        <article class="card p-6 card-hover">
+          <div class="text-sm text-slate-500 font-medium">Business Impact</div>
+          <div class="mt-2 font-semibold text-lg text-slate-950">Improve innovation, retention, mobility and customer outcomes.</div>
+        </article>
+        <article class="card p-6 card-hover">
+          <div class="text-sm text-slate-500 font-medium">Future State</div>
+          <div class="mt-2 font-semibold text-lg text-slate-950">Skills + Principles + Learning Agility.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="why" class="section card p-8 lg:p-10 card-hover">
+      <div class="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h2 class="text-3xl font-bold text-slate-950">Why Traditional Hiring Is Breaking</h2>
+          <p class="mt-2 text-slate-600">The hiring signal has shifted from experience to capability and future adaptability.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-3 gap-4">
+        <button type="button" class="timeline-btn card p-5 text-left border-2 border-[#C8102E] focus-ring" data-index="0">
+          <div class="text-sm text-[#C8102E] font-semibold">2000-2015</div>
+          <div class="font-bold text-lg mt-1">Experience Era</div>
+          <div class="text-slate-600 mt-2">“Have they done this before?”</div>
+        </button>
+
+        <button type="button" class="timeline-btn card p-5 text-left border-2 border-transparent focus-ring" data-index="1">
+          <div class="text-sm text-[#C8102E] font-semibold">2015-2025</div>
+          <div class="font-bold text-lg mt-1">Skills Era</div>
+          <div class="text-slate-600 mt-2">“Do they know this technology?”</div>
+        </button>
+
+        <button type="button" class="timeline-btn card p-5 text-left border-2 border-transparent focus-ring" data-index="2">
+          <div class="text-sm text-[#C8102E] font-semibold">2025+</div>
+          <div class="font-bold text-lg mt-1">Adaptability Era</div>
+          <div class="text-slate-600 mt-2">“Can they learn what comes next?”</div>
+        </button>
+      </div>
+
+      <div id="timeline-detail" class="mt-6 card p-6 bg-slate-50"></div>
+
+      <div class="mt-6 text-sm text-slate-500">
+        Research references:
+        <a class="text-[#C8102E] underline decoration-slate-300 hover:decoration-[#C8102E]" href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noreferrer">World Economic Forum Future of Jobs</a>,
+        <a class="text-[#C8102E] underline decoration-slate-300 hover:decoration-[#C8102E]" href="https://www.gartner.com/en/human-resources/insights/reinvent-your-talent-strategy" target="_blank" rel="noreferrer">Gartner Talent Research</a>,
+        <a class="text-[#C8102E] underline decoration-slate-300 hover:decoration-[#C8102E]" href="https://www.kornferry.com/institute/learning-agility-from-the-inside-out" target="_blank" rel="noreferrer">Korn Ferry Learning Agility Research</a>,
+        <a class="text-[#C8102E] underline decoration-slate-300 hover:decoration-[#C8102E]" href="https://business.linkedin.com/learn/resources/workplace-learning-report" target="_blank" rel="noreferrer">LinkedIn Workplace Learning Reports</a>.
+      </div>
+    </section>
+
+    <section id="equation" class="section">
+      <div class="mb-6">
+        <h2 class="text-3xl font-bold text-slate-950">The Future Talent Equation</h2>
+        <p class="mt-2 text-slate-600">The best hiring decisions balance current capability with principles and learning agility.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-4">
+        <article class="card p-6 card-hover">
+          <div class="text-[#C8102E] font-semibold">Capability</div>
+          <h3 class="text-xl font-bold mt-2 text-slate-950">Can they perform today?</h3>
+          <p class="text-slate-600 mt-3 leading-7">Signals: technical skills, domain expertise, delivery history. Weight: 40%.</p>
+        </article>
+
+        <article class="card p-6 card-hover">
+          <div class="text-[#C8102E] font-semibold">PBM Alignment</div>
+          <h3 class="text-xl font-bold mt-2 text-slate-950">Will they behave in a way that creates trust?</h3>
+          <p class="text-slate-600 mt-3 leading-7">Signals: integrity, ownership, customer obsession, collaboration. Weight: 30%.</p>
+        </article>
+
+        <article class="card p-6 card-hover">
+          <div class="text-[#C8102E] font-semibold">Learning Agility</div>
+          <h3 class="text-xl font-bold mt-2 text-slate-950">Can they solve tomorrow’s problems?</h3>
+          <p class="text-slate-600 mt-3 leading-7">Signals: curiosity, adaptability, growth mindset, self-awareness. Weight: 30%.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section card p-8 lg:p-10 card-hover">
+      <div class="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h2 class="text-3xl font-bold text-slate-950">Interactive Data Dashboard</h2>
+          <p class="mt-2 text-slate-600">Illustrative scoring highlights why future-oriented signals outperform static ones.</p>
+        </div>
+      </div>
+
+      <div class="grid xl:grid-cols-2 gap-8 mt-8">
+        <div class="card p-6 bg-white">
+          <h3 class="font-semibold text-xl mb-3 text-slate-950">Predictors of Long-Term Success</h3>
+          <canvas id="predictorsChart" height="280" aria-label="Bar chart of predictors of long-term success" role="img"></canvas>
+        </div>
+        <div class="card p-6 bg-white">
+          <h3 class="font-semibold text-xl mb-3 text-slate-950">Future Workforce Impact</h3>
+          <canvas id="impactChart" height="280" aria-label="Radar chart of future workforce impact" role="img"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="pbm" class="section card p-8 lg:p-10 card-hover">
+      <h2 class="text-3xl font-bold text-slate-950">PBM Framework</h2>
+      <p class="mt-2 text-slate-600">Select a principle to see the definition and hiring evidence.</p>
+
+      <div class="flex flex-wrap gap-3 mt-6">
+        <button type="button" class="pbm-btn pill-active px-4 py-2 rounded-full border text-sm font-semibold focus-ring" data-key="Curiosity">Curiosity</button>
+        <button type="button" class="pbm-btn pill-inactive px-4 py-2 rounded-full border text-sm font-semibold focus-ring" data-key="Ownership">Ownership</button>
+        <button type="button" class="pbm-btn pill-inactive px-4 py-2 rounded-full border text-sm font-semibold focus-ring" data-key="Integrity">Integrity</button>
+        <button type="button" class="pbm-btn pill-inactive px-4 py-2 rounded-full border text-sm font-semibold focus-ring" data-key="Customer Focus">Customer Focus</button>
+      </div>
+
+      <div id="pbm-card" class="mt-6 card p-6 bg-slate-50"></div>
+    </section>
+
+    <section id="departments" class="section card p-8 lg:p-10 card-hover">
+      <div class="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h2 class="text-3xl font-bold text-slate-950">Department-Specific Transformation</h2>
+          <p class="mt-2 text-slate-600">Switch between functions to show how the talent model changes by business need.</p>
+        </div>
+      </div>
+
+      <div id="dept-tabs" class="flex flex-wrap gap-2 mt-6"></div>
+      <div id="dept-panel" class="mt-6"></div>
+    </section>
+
+    <section id="simulator" class="section card p-8 lg:p-10 card-hover">
+      <h2 class="text-3xl font-bold text-slate-950">Candidate Comparison Simulator</h2>
+      <p class="mt-2 text-slate-600">Compare a traditional profile against a future-ready profile.</p>
+
+      <div class="grid lg:grid-cols-2 gap-6 mt-6">
+        <article class="card p-6 bg-white">
+          <div class="font-semibold text-lg text-slate-950">Candidate A — Traditional Profile</div>
+          <div class="mt-3 text-sm text-slate-600 leading-6">
+            15 years ERP experience. Same technology stack. Strong delivery history.
+          </div>
+          <div id="scoreA" class="mt-4 space-y-3 text-sm"></div>
+        </article>
+
+        <article class="card p-6 bg-white">
+          <div class="font-semibold text-lg text-slate-950">Candidate B — Future Profile</div>
+          <div class="mt-3 text-sm text-slate-600 leading-6">
+            8 years experience. Multiple technology transitions. Demonstrated learning. High ownership.
+          </div>
+          <div id="scoreB" class="mt-4 space-y-3 text-sm"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="decision" class="section card p-8 lg:p-10 bg-slate-950 text-white card-hover">
+      <h2 class="text-3xl font-bold">Executive Decision Framework</h2>
+      <p class="mt-4 text-xl text-slate-200 leading-8">The question is no longer “Who has done this before?”</p>
+      <p class="mt-3 text-2xl font-semibold text-[#FCA5A5] leading-9">“Who can learn what we need next?”</p>
+      <p class="mt-4 text-slate-300 leading-7 max-w-4xl">
+        This shift matters because the value of static skills decays as technology, customer expectations and operating models change.
+        A future-ready talent model prioritises capability for today, principles for trust, and learning agility for tomorrow.
+      </p>
+    </section>
+
+    <section id="research" class="section card p-8 lg:p-10 card-hover">
+      <h2 class="text-3xl font-bold text-slate-950">Research Library</h2>
+      <p class="mt-2 text-slate-600">Expand each source to see the strategic relevance.</p>
+      <div id="research-accordion" class="mt-6 space-y-3"></div>
+    </section>
+
+    <section class="section card p-8 lg:p-10 bg-slate-50 card-hover">
+      <h2 class="text-4xl lg:text-5xl font-extrabold text-slate-950 leading-tight">
+        Infor’s competitive advantage will come from building a workforce capable of adapting faster than the market changes.
+      </h2>
+      <p class="mt-4 text-xl text-slate-700 leading-8">
+        Skills create immediate capability. Principles create trust. Curiosity creates future value.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const timelineData = [
+      {
+        title: "Experience Era",
+        body: "Hiring centered on proof of prior repetition. That worked when work changed slowly and roles were stable."
+      },
+      {
+        title: "Skills Era",
+        body: "Hiring shifted toward current technology fit, but specific skills depreciate quickly as platforms and tools evolve."
+      },
+      {
+        title: "Adaptability Era",
+        body: "The winning signal is learning velocity: can the person acquire, apply and adapt faster than the market changes?"
+      }
+    ];
+
+    const timelineDetail = document.getElementById("timeline-detail");
+    const timelineButtons = Array.from(document.querySelectorAll(".timeline-btn"));
+
+    function renderTimeline(index) {
+      const item = timelineData[index];
+      timelineDetail.innerHTML = `
+        <div class="text-sm text-[#C8102E] font-semibold">${["2000-2015", "2015-2025", "2025+"][index]}</div>
+        <div class="text-2xl font-bold mt-1 text-slate-950">${item.title}</div>
+        <p class="text-slate-600 mt-3 text-base leading-7">${item.body}</p>
+      `;
+
+      timelineButtons.forEach((btn, i) => {
+        if (i === index) {
+          btn.classList.add("border-[#C8102E]");
+          btn.classList.remove("border-transparent");
+        } else {
+          btn.classList.remove("border-[#C8102E]");
+          btn.classList.add("border-transparent");
+        }
+      });
+    }
+
+    timelineButtons.forEach((btn) => {
+      btn.addEventListener("click", () => renderTimeline(Number(btn.dataset.index)));
+    });
+
+    renderTimeline(0);
+
+    const pbmData = {
+      "Curiosity": {
+        title: "Constant desire to understand, improve and explore.",
+        evidence: "Self-learning, side projects, career pivots and new technology adoption."
+      },
+      "Ownership": {
+        title: "Takes responsibility beyond assigned tasks.",
+        evidence: "Improved processes, solved difficult problems and created measurable impact."
+      },
+      "Integrity": {
+        title: "Makes decisions aligned with organisational values.",
+        evidence: "Trust building, ethical judgement and transparency."
+      },
+      "Customer Focus": {
+        title: "Understands business outcomes, not just technical outputs.",
+        evidence: "Customer empathy and commercial thinking."
+      }
+    };
+
+    const pbmButtons = Array.from(document.querySelectorAll(".pbm-btn"));
+    const pbmCard = document.getElementById("pbm-card");
+
+    function renderPBM(key) {
+      const item = pbmData[key];
+      pbmCard.innerHTML = `
+        <div class="text-sm text-[#C8102E] font-semibold">${key}</div>
+        <div class="text-2xl font-bold mt-1 text-slate-950">${item.title}</div>
+        <div class="mt-5">
+          <div class="font-semibold text-slate-950">Hiring evidence</div>
+          <p class="text-slate-600 mt-2 leading-7">${item.evidence}</p>
+        </div>
+      `;
+
+      pbmButtons.forEach((btn) => {
+        const active = btn.dataset.key === key;
+        btn.classList.toggle("pill-active", active);
+        btn.classList.toggle("pill-inactive", !active);
+      });
+    }
+
+    pbmButtons.forEach((btn) => {
+      btn.addEventListener("click", () => renderPBM(btn.dataset.key));
+    });
+
+    renderPBM("Curiosity");
+
+    const departments = [
+      {
+        name: "Engineering",
+        traditional: ["Programming languages", "Frameworks", "Cloud experience"],
+        future: ["Systems thinking", "Architecture curiosity", "AI adaptability", "Continuous learning"],
+        outcomes: ["Faster AI adoption", "Better architecture decisions", "Reduced technical debt"]
+      },
+      {
+        name: "Platform",
+        traditional: ["Cloud expertise", "Infrastructure history", "Reliability tools"],
+        future: ["Systems thinking", "Automation learning", "Reliability judgement"],
+        outcomes: ["More resilient foundations", "Faster scaling", "Stronger operational design"]
+      },
+      {
+        name: "Product",
+        traditional: ["Product years", "Industry experience"],
+        future: ["Customer obsession", "Strategic curiosity", "Experimentation"],
+        outcomes: ["Better roadmap decisions", "Stronger product-market fit"]
+      },
+      {
+        name: "Sales",
+        traditional: ["ERP sales history", "Existing relationships"],
+        future: ["Learning velocity", "Business curiosity", "Executive communication"],
+        outcomes: ["Better discovery", "Higher customer trust", "Improved solution selling"]
+      },
+      {
+        name: "Professional Services",
+        traditional: ["Certifications", "Implementation history"],
+        future: ["Problem-solving", "Adaptability", "Customer empathy"],
+        outcomes: ["Better implementations", "Higher customer satisfaction"]
+      },
+      {
+        name: "Customer Success",
+        traditional: ["Customer support tenure", "Tool familiarity"],
+        future: ["Ownership", "Empathy", "Commercial awareness"],
+        outcomes: ["Higher retention", "Better customer health"]
+      },
+      {
+        name: "Finance",
+        traditional: ["Accounting background", "Historical reporting"],
+        future: ["Analytical curiosity", "Strategic judgement", "Ownership"],
+        outcomes: ["Better forecasting", "Stronger decisions"]
+      },
+      {
+        name: "HR/Talent",
+        traditional: ["Policy knowledge", "Process administration"],
+        future: ["Change leadership", "Influence", "Organisational intelligence"],
+        outcomes: ["Stronger succession planning", "Improved workforce capability"]
+      }
+    ];
+
+    const deptTabs = document.getElementById("dept-tabs");
+    const deptPanel = document.getElementById("dept-panel");
+
+    departments.forEach((dept, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `px-4 py-2 rounded-full border text-sm font-semibold focus-ring ${index === 0 ? "pill-active" : "pill-inactive"}`;
+      btn.textContent = dept.name;
+      btn.addEventListener("click", () => renderDepartment(index));
+      deptTabs.appendChild(btn);
+    });
+
+    function renderDepartment(index) {
+      const dept = departments[index];
+      deptPanel.innerHTML = `
+        <div class="card p-6 bg-slate-50">
+          <div class="text-sm text-[#C8102E] font-semibold">${dept.name}</div>
+          <div class="grid lg:grid-cols-3 gap-4 mt-4">
+            <div class="card p-5 bg-white">
+              <div class="font-semibold text-slate-950">Traditional Hiring</div>
+              <ul class="mt-3 space-y-2 text-slate-600 leading-6">
+                ${dept.traditional.map(item => `<li>• ${item}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="card p-5 bg-white">
+              <div class="font-semibold text-slate-950">Future Hiring</div>
+              <ul class="mt-3 space-y-2 text-slate-600 leading-6">
+                ${dept.future.map(item => `<li>• ${item}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="card p-5 bg-white">
+              <div class="font-semibold text-slate-950">Expected Outcomes</div>
+              <ul class="mt-3 space-y-2 text-slate-600 leading-6">
+                ${dept.outcomes.map(item => `<li>• ${item}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      Array.from(deptTabs.children).forEach((btn, i) => {
+        btn.className = `px-4 py-2 rounded-full border text-sm font-semibold focus-ring ${i === index ? "pill-active" : "pill-inactive"}`;
+      });
+    }
+
+    renderDepartment(0);
+
+    function renderBars(containerId, scores) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = scores.map(([label, value]) => `
+        <div>
+          <div class="flex justify-between items-center text-sm mb-1">
+            <span class="text-slate-700">${label}</span>
+            <span class="font-semibold text-slate-950">${value}%</span>
+          </div>
+          <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-2 rounded-full bg-[#C8102E]" style="width:${value}%"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderBars("scoreA", [
+      ["Capability", 78],
+      ["PBM", 62],
+      ["Learning Agility", 45],
+      ["Future Value", 61]
+    ]);
+
+    renderBars("scoreB", [
+      ["Capability", 70],
+      ["PBM", 88],
+      ["Learning Agility", 92],
+      ["Future Value", 83]
+    ]);
+
+    const chartOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          backgroundColor: "#0F172A",
+          titleColor: "#FFFFFF",
+          bodyColor: "#FFFFFF"
+        }
+      }
+    };
+
+    const predictorsChart = new Chart(document.getElementById("predictorsChart"), {
+      type: "bar",
+      data: {
+        labels: ["Years Experience", "Technical Skills", "Company Prestige", "PBM Alignment", "Learning Agility"],
+        datasets: [{
+          data: [60, 65, 55, 85, 90],
+          backgroundColor: ["#94A3B8", "#94A3B8", "#94A3B8", "#C8102E", "#0F172A"],
+          borderRadius: 12,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        ...chartOptions,
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { color: "#64748B" },
+            grid: { color: "#E2E8F0" }
+          },
+          x: {
+            ticks: { color: "#64748B" },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    const impactChart = new Chart(document.getElementById("impactChart"), {
+      type: "radar",
+      data: {
+        labels: ["Retention", "Innovation", "Internal Mobility", "AI Adoption", "Customer Outcomes"],
+        datasets: [{
+          label: "Future Workforce Impact",
+          data: [86, 90, 84, 88, 87],
+          backgroundColor: "rgba(200, 16, 46, 0.14)",
+          borderColor: "#C8102E",
+          pointBackgroundColor: "#C8102E",
+          pointBorderColor: "#FFFFFF",
+          pointHoverBackgroundColor: "#FFFFFF",
+          pointHoverBorderColor: "#C8102E",
+          borderWidth: 2
+        }]
+      },
+      options: {
+        ...chartOptions,
+        scales: {
+          r: {
+            beginAtZero: true,
+            max: 100,
+            angleLines: { color: "#E2E8F0" },
+            grid: { color: "#E2E8F0" },
+            pointLabels: { color: "#334155", font: { size: 12, weight: "600" } },
+            ticks: {
+              color: "#94A3B8",
+              backdropColor: "transparent",
+              stepSize: 20
+            }
+          }
+        }
+      }
+    });
+
+    const research = [
+      {
+        source: "Korn Ferry",
+        summary: "Learning agility is positioned as a predictor of leadership success and a core ingredient of adaptable performance."
+      },
+      {
+        source: "World Economic Forum",
+        summary: "The Future of Jobs 2025 report says employers expect 39% of key skills to change by 2030 and highlights curiosity and lifelong learning among rising skills."
+      },
+      {
+        source: "Deloitte",
+        summary: "Deloitte’s 2026 human capital insights describe organisational adaptability as a competitive edge."
+      },
+      {
+        source: "Gartner",
+        summary: "Gartner’s talent strategy guidance emphasizes building and aligning current and emerging skills to growth priorities."
+      },
+      {
+        source: "LinkedIn",
+        summary: "LinkedIn’s Workplace Learning Report links strong learning culture with higher retention and internal mobility."
+      }
+    ];
+
+    const researchAccordion = document.getElementById("research-accordion");
+    research.forEach((item, index) => {
+      const details = document.createElement("details");
+      details.className = "card p-5 card-hover";
+      if (index === 0) details.open = true;
+      details.innerHTML = `
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+          <span class="font-semibold text-lg text-slate-950">${item.source}</span>
+          <span class="text-[#C8102E] text-sm font-semibold">Expand</span>
+        </summary>
+        <p class="mt-3 text-slate-600 leading-7">${item.summary}</p>
+      `;
+      researchAccordion.appendChild(details);
+    });
+  </script>
+</body>
+</html>
